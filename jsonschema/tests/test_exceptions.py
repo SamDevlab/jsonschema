@@ -1113,3 +1113,12 @@ class TestJsonPathRendering(TestCase):
 
     def test_open_bracket(self):
         self.validate_json_path_rendering("[", "$['[']")
+
+    def test_trailing_newline(self):
+        self.validate_json_path_rendering("x\n", "$['x\n']")
+
+    def test_embedded_newline(self):
+        self.validate_json_path_rendering("x\ny", "$['x\ny']")
+
+    def test_trailing_carriage_return(self):
+        self.validate_json_path_rendering("x\r", "$['x\r']")
